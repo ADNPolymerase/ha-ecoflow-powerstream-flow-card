@@ -51,6 +51,8 @@ of its own sockets. The same two rows still hold, provided the inverter node car
 ```
   ☀ Solar ─────→ [STREAM Ultra 64 %] ←───→ 🏠 Home / mains
                            ↑
+                    [ PowerStream ]
+                           ↑
   ⚡ Grid  ─────→ [  Station 68 %   ] ────→ 🔌 Outputs
 ```
 
@@ -143,10 +145,12 @@ inverter_entity: sensor.stream_ultra_power_ac
 inverter_soc_entity: sensor.stream_ultra_power_battery_soc
 inverter_battery_power_entity: sensor.stream_ultra_power_battery
 inverter_energy_entity: sensor.stream_ultra_stored_energy
+solar_1_entity: sensor.stream_ultra_power_pv_1
+solar_2_entity: sensor.stream_ultra_power_pv_2
 battery_power_entity: sensor.powerstream_battery_input_watts
+battery_through_entity: sensor.powerstream_inverter_output_watts
 soc_entity: sensor.delta_pro_battery_level
 grid_entity: sensor.delta_pro_ac_in_power
-show_strings: false
 rated_power: 800
 ```
 
@@ -167,6 +171,8 @@ rated_power: 800
 | `house_grid_invert` | `false` | Reverse that sign convention |
 | `battery_power_entity` | auto | **Signed** battery power: negative = charging, positive = discharging |
 | `battery_invert` | `false` | Reverse that sign convention |
+| `battery_through_name` | `PowerStream` | Name of the microinverter the second battery passes through to reach the inverter |
+| `battery_through_entity` | auto | Its AC output power. As soon as either key is set, the vertical link is cut in two |
 | `soc_entity` | auto | Battery state of charge (%) |
 | `grid_entity` | auto | AC charging power drawn from the grid |
 | `home_consumers` | — | Metered household loads, as chips off the home node (max 6). Entity ids, or `{entity, name}` |

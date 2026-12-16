@@ -53,6 +53,8 @@ nœud onduleur porte sa propre charge :
 ```
   ☀ Solaire ────→ [STREAM Ultra 64 %] ←───→ 🏠 Maison / secteur
                            ↑
+                    [ PowerStream ]
+                           ↑
   ⚡ Réseau  ────→ [  Station 68 %   ] ────→ 🔌 Sorties
 ```
 
@@ -147,10 +149,12 @@ inverter_entity: sensor.stream_ultra_power_ac
 inverter_soc_entity: sensor.stream_ultra_power_battery_soc
 inverter_battery_power_entity: sensor.stream_ultra_power_battery
 inverter_energy_entity: sensor.stream_ultra_stored_energy
+solar_1_entity: sensor.stream_ultra_power_pv_1
+solar_2_entity: sensor.stream_ultra_power_pv_2
 battery_power_entity: sensor.powerstream_battery_input_watts
+battery_through_entity: sensor.powerstream_inverter_output_watts
 soc_entity: sensor.delta_pro_battery_level
 grid_entity: sensor.delta_pro_ac_in_power
-show_strings: false
 rated_power: 800
 ```
 
@@ -171,6 +175,8 @@ rated_power: 800
 | `house_grid_invert` | `false` | Inverser cette convention de signe |
 | `battery_power_entity` | auto | Puissance batterie **signée** : négatif = charge, positif = décharge |
 | `battery_invert` | `false` | Inverser cette convention de signe |
+| `battery_through_name` | `PowerStream` | Nom du micro-onduleur que la 2ᵉ batterie traverse pour atteindre l'onduleur |
+| `battery_through_entity` | auto | Sa puissance de sortie CA. Dès que l'une des deux clés est posée, la liaison verticale est coupée en deux |
 | `soc_entity` | auto | État de charge de la batterie (%) |
 | `grid_entity` | auto | Puissance de charge AC tirée du réseau |
 | `home_consumers` | — | Charges maison mesurées, en pastilles reliées au nœud Maison (6 max). Entity ids, ou `{entity, name}` |

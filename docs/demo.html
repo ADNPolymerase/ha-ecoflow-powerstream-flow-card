@@ -193,6 +193,7 @@
     inverter_battery_power_entity: "sensor.stream_ultra_power_battery",
     inverter_energy_entity: "sensor.stream_ultra_stored_energy",
     house_grid_entity: "sensor.house_meter",
+    battery_through_entity: "sensor.powerstream_inverter_output_watts",
     show_strings: false,
   };
   const ultraStates = (pv, ac, soc, bat, wh, meter) => ({
@@ -203,6 +204,7 @@
     "sensor.stream_ultra_stored_energy": S(wh, "Wh"),
     "sensor.house_meter": S(meter, "W"),
     "sensor.powerstream_battery_input_watts": S(260, "W"),
+    "sensor.powerstream_inverter_output_watts": S(236, "W"),
     "sensor.delta_pro_battery_level": S(68, "%"),
     "sensor.delta_pro_ac_in_power": S(0, "W"),
     "sensor.delta_pro_ac_out_power": S(15, "W"),

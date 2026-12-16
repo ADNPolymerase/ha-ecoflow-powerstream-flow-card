@@ -518,4 +518,55 @@ contains('house_grid_invert → le même capteur change de sens',
   subs(render(scene({ inv: 400, 'sensor.meter': W(-310) }),
     { house_grid_entity: 'sensor.meter', house_grid_invert: true })).join('|'), 'imported 310 W');
 
+// ── 11. The microinverter the second station passes through ────────────────
+// The second station does not feed the inverter: it feeds a microinverter that
+// does. Drawn as one straight line, the card claims a connection that does not
+// exist, so the assertion is that the link really is cut in two.
+
+const VIA = { ...ULTRA, battery_through_entity: 'sensor.via' };
+const viaScene = (bat, via) => ultraScene({ bat: 0, 'sensor.via': W(via), 'sensor.battery_in': W(bat) });
+
+const UP_DC   = 'M 280 196 L 280 182.5';   // station -> microinverter
+const UP_AC   = 'M 280 155.5 L 280 142';   // microinverter -> inverter
+const DOWN_DC = 'M 280 182.5 L 280 196';
+const DOWN_AC = 'M 280 142 L 280 155.5';
+const WHOLE_UP = 'M 280 196 L 280 142';    // the undivided link
+
+const noVia = render(ultraScene({ bat: 0, 'sensor.battery_in': W(217) }), ULTRA);
+contains('sans micro-onduleur, la liaison reste d\'un seul tenant', noVia, WHOLE_UP);
+check('sans micro-onduleur, aucun boîtier intermédiaire', /PowerStream/.test(noVia), false);
+
+const via = render(viaScene(217, 196), VIA);
+contains('avec micro-onduleur, segment côté continu', via, UP_DC);
+contains('avec micro-onduleur, segment côté alternatif', via, UP_AC);
+check('avec micro-onduleur, plus de liaison d\'un seul tenant', via.includes(WHOLE_UP), false);
+contains('le boîtier est dessiné, nommé PowerStream par défaut', via, 'PowerStream');
+contains('son nom peut être changé',
+  render(viaScene(217, 196), { ...VIA, battery_through_name: 'Hoymiles' }), 'Hoymiles');
+
+const viaCharge = render(viaScene(-217, 196), VIA);
+contains('en charge, le segment continu descend', viaCharge, DOWN_DC);
+contains('en charge, le segment alternatif descend aussi', viaCharge, DOWN_AC);
+
+// Two sensors, two sides: the DC one belongs to the station, the AC one to the
+// microinverter. Reusing one for both hides the conversion loss.
+const labels = via.match(/<text class="flabel"[^>]*>([^<]*)<\/text>/g).join('|');
+contains('le côté continu porte la puissance de la station', labels, '217 W');
+contains('le côté alternatif porte celle du micro-onduleur', labels, '196 W');
+
+// A microinverter sitting at 0 W must show nothing travelling on its AC side,
+// even while the station below it is discharging. Asserting only the label
+// would miss it: both segments carry the same path either way.
+const viaIdle = render(viaScene(217, 0), VIA);
+check('micro-onduleur à 0 W → rien ne circule côté alternatif',
+  chevronFill(viaIdle, UP_AC), undefined);
+check('micro-onduleur à 0 W → le côté continu circule toujours',
+  chevronFill(viaIdle, UP_DC), '#ffb020');
+
+// Named but unmetered: still two segments, both carrying what the station gives.
+const viaNoSensor = render(ultraScene({ bat: 0, 'sensor.battery_in': W(217) }),
+  { ...ULTRA, battery_through_name: 'PowerStream' });
+contains('un boîtier nommé sans capteur coupe quand même la liaison', viaNoSensor, UP_DC);
+contains('et son segment alternatif reprend la puissance de la station', viaNoSensor, UP_AC);
+
 report();

@@ -43,6 +43,7 @@
     "sensor.powerstream_solar_2_watts": S(343, "W"),
     "sensor.powerstream_inverter_output_watts": S(410, "W"),
     "sensor.powerstream_battery_input_watts": S(-260, "W"),
+    "sensor.powerstream_inverter_output_watts": S(236, "W"),
     "sensor.powerstream_smart_plug_loads": S(0, "W"),
     "sensor.delta_pro_battery_level": S(68, "%"),
     "sensor.delta_pro_ac_in_power": S(0, "W"),
@@ -50,6 +51,8 @@
     "sensor.delta_pro_dc_out_power": S(2.3, "W"),
     "sensor.prise_frigo_atelier_power": { state: "140", attributes: { unit_of_measurement: "W", friendly_name: "Prise frigo atelier Puissance" } },
     "sensor.stream_ultra_power_pv_sum": S(612, "W"),
+    "sensor.stream_ultra_power_pv_1": S(301, "W"),
+    "sensor.stream_ultra_power_pv_2": S(311, "W"),
     "sensor.stream_ultra_power_ac": S(430, "W"),
     "sensor.stream_ultra_power_battery_soc": S(64, "%"),
     "sensor.stream_ultra_power_battery": S(180, "W"),
@@ -66,7 +69,9 @@
     inverter_battery_power_entity: "sensor.stream_ultra_power_battery",
     inverter_energy_entity: "sensor.stream_ultra_stored_energy",
     house_grid_entity: "sensor.house_meter",
-    show_strings: false,
+    battery_through_entity: "sensor.powerstream_inverter_output_watts",
+    solar_1_entity: "sensor.stream_ultra_power_pv_1",
+    solar_2_entity: "sensor.stream_ultra_power_pv_2",
   };
 </script>
 <script src="../dist/ecoflow-powerstream-flow-card.js"></script>

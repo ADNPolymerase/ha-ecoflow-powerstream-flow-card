@@ -21,6 +21,8 @@ const EF_T = {
     batteryPowerEntity: "Battery power (signed)",
     batteryHint: "By default negative = charging, positive = discharging.",
     batteryInvert: "Reverse the battery sign", socEntity: "State of charge",
+    batteryThroughName: "Microinverter it passes through", batteryThroughEntity: "Its AC output power",
+    batteryThroughHint: "Draws the microinverter the second battery feeds the inverter through, instead of claiming it feeds it directly.",
     gridEntity: "Grid charging power",
     inverterDevice: "Inverter model", devPowerstream: "PowerStream", devStreamUltra: "STREAM Ultra", devIcon: "Icon",
     inverterHint: "A signed output sensor draws the link both ways: positive = the inverter feeds the house, negative = the mains feeds the inverter.",
@@ -58,6 +60,8 @@ const EF_T = {
     batteryPowerEntity: "Puissance batterie (signée)",
     batteryHint: "Par défaut négatif = charge, positif = décharge.",
     batteryInvert: "Inverser le signe de la batterie", socEntity: "État de charge",
+    batteryThroughName: "Micro-onduleur qu'elle traverse", batteryThroughEntity: "Sa puissance de sortie CA",
+    batteryThroughHint: "Dessine le micro-onduleur que la batterie traverse pour alimenter l'onduleur, au lieu de prétendre qu'elle l'alimente directement.",
     gridEntity: "Puissance de charge depuis le réseau",
     inverterDevice: "Modèle d'onduleur", devPowerstream: "PowerStream", devStreamUltra: "STREAM Ultra", devIcon: "Icône",
     inverterHint: "Un capteur de sortie signé trace le lien dans les deux sens : positif = l'onduleur alimente la maison, négatif = le secteur alimente l'onduleur.",
@@ -95,6 +99,8 @@ const EF_T = {
     batteryPowerEntity: "Batterieleistung (vorzeichenbehaftet)",
     batteryHint: "Standard: negativ = laden, positiv = entladen.",
     batteryInvert: "Vorzeichen der Batterie umkehren", socEntity: "Ladezustand",
+    batteryThroughName: "Wechselrichter dazwischen", batteryThroughEntity: "Seine AC-Ausgangsleistung",
+    batteryThroughHint: "Zeichnet den Mikrowechselrichter, über den die zweite Batterie den Wechselrichter speist, statt eine direkte Verbindung zu behaupten.",
     gridEntity: "Ladeleistung aus dem Netz",
     inverterDevice: "Wechselrichter-Modell", devPowerstream: "PowerStream", devStreamUltra: "STREAM Ultra", devIcon: "Symbol",
     inverterHint: "Ein vorzeichenbehafteter Ausgangssensor zeichnet die Verbindung in beide Richtungen: positiv = der Wechselrichter speist das Haus, negativ = das Netz speist den Wechselrichter.",
@@ -132,6 +138,8 @@ const EF_T = {
     batteryPowerEntity: "Potencia de batería (con signo)",
     batteryHint: "Por defecto negativo = carga, positivo = descarga.",
     batteryInvert: "Invertir el signo de la batería", socEntity: "Estado de carga",
+    batteryThroughName: "Microinversor intermedio", batteryThroughEntity: "Su potencia de salida CA",
+    batteryThroughHint: "Dibuja el microinversor por el que la segunda batería alimenta al inversor, en lugar de dar a entender que lo alimenta directamente.",
     gridEntity: "Potencia de carga desde la red",
     inverterDevice: "Modelo de inversor", devPowerstream: "PowerStream", devStreamUltra: "STREAM Ultra", devIcon: "Icono",
     inverterHint: "Un sensor de salida con signo dibuja el enlace en ambos sentidos: positivo = el inversor alimenta la casa, negativo = la red alimenta el inversor.",
@@ -169,6 +177,8 @@ const EF_T = {
     batteryPowerEntity: "Potenza batteria (con segno)",
     batteryHint: "Per impostazione predefinita negativo = carica, positivo = scarica.",
     batteryInvert: "Invertire il segno della batteria", socEntity: "Stato di carica",
+    batteryThroughName: "Microinverter attraversato", batteryThroughEntity: "La sua potenza di uscita CA",
+    batteryThroughHint: "Disegna il microinverter attraverso cui la seconda batteria alimenta l'inverter, invece di far credere che lo alimenti direttamente.",
     gridEntity: "Potenza di carica dalla rete",
     inverterDevice: "Modello di inverter", devPowerstream: "PowerStream", devStreamUltra: "STREAM Ultra", devIcon: "Icona",
     inverterHint: "Un sensore di uscita con segno disegna il collegamento nei due sensi: positivo = l'inverter alimenta la casa, negativo = la rete alimenta l'inverter.",
@@ -206,6 +216,8 @@ const EF_T = {
     batteryPowerEntity: "Accuvermogen (met teken)",
     batteryHint: "Standaard negatief = laden, positief = ontladen.",
     batteryInvert: "Teken van de accu omkeren", socEntity: "Laadtoestand",
+    batteryThroughName: "Micro-omvormer ertussen", batteryThroughEntity: "Zijn AC-uitgangsvermogen",
+    batteryThroughHint: "Tekent de micro-omvormer waardoor de tweede accu de omvormer voedt, in plaats van een rechtstreekse verbinding te suggereren.",
     gridEntity: "Laadvermogen vanaf het net",
     inverterDevice: "Omvormermodel", devPowerstream: "PowerStream", devStreamUltra: "STREAM Ultra", devIcon: "Pictogram",
     inverterHint: "Een uitgangssensor met teken tekent de verbinding beide kanten op: positief = de omvormer voedt het huis, negatief = het net voedt de omvormer.",
@@ -421,13 +433,16 @@ function efPick(ids, patterns) {
 
 const EF_PATTERNS = {
   solar_entity: [/^sensor\..*_solar_total$/, /^sensor\..*solar.*_watts$/, /^sensor\..*_power_pv_sum$/],
-  solar_1_entity: [/^sensor\..*_solar_1_watts$/],
-  solar_2_entity: [/^sensor\..*_solar_2_watts$/],
+  // A STREAM numbers its MPPTs instead, and Home Assistant may have had to
+  // suffix them when an earlier generation of the entity already held the name.
+  solar_1_entity: [/^sensor\..*_solar_1_watts$/, /^sensor\..*_power_pv_1(_\d+)?$/],
+  solar_2_entity: [/^sensor\..*_solar_2_watts$/, /^sensor\..*_power_pv_2(_\d+)?$/],
   inverter_entity: [/^sensor\..*_inverter_output_watts$/, /^sensor\..*stream.*_power_ac$/],
   // A STREAM carries its own battery, so it fills the inverter-side keys too.
   inverter_soc_entity: [/^sensor\..*stream.*_power_battery_soc$/, /^sensor\..*stream.*_battery_level$/],
   inverter_battery_power_entity: [/^sensor\..*stream.*_power_battery$/],
   inverter_energy_entity: [/^sensor\..*stream.*_stored_energy$/],
+  battery_through_entity: [/^sensor\.powerstream_inverter_output_watts$/],
   smart_plug_entity: [/^sensor\..*_smart_plug_loads$/],
   battery_power_entity: [/^sensor\..*_battery_input_watts$/],
   soc_entity: [/^sensor\..*delta.*_battery_level$/, /^sensor\..*_battery_level$/],
@@ -602,6 +617,22 @@ function efDrawStreamUltra(cx, cy, label, socColor, pct, powerLabel) {
       ? `<text x="${mid}" y="${cy + 16}" text-anchor="middle" font-size="8.5"
                fill="#5b616a" stroke="none">${efEsc(powerLabel)}</text>`
       : ""}
+  </g>`;
+}
+
+// The microinverter the second battery passes through: the PowerStream slab,
+// stripped of its leads and LED because the two link segments already carry
+// what flows. Compact on purpose, the gap it sits in is barely 55 px tall.
+const EF_THROUGH_H = 17;
+function efDrawThrough(cx, cy, name) {
+  const w = 54, h = EF_THROUGH_H;
+  const x = cx - w / 2, y = cy - h / 2;
+  return `<g>
+    <rect x="${x}" y="${y + 2}" width="${w}" height="${h}" rx="5" fill="#8f959d"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="url(#efAlu)"
+          stroke="#9aa1aa" stroke-width=".8"/>
+    <text x="${cx}" y="${cy + 3.2}" text-anchor="middle" font-size="6.2" letter-spacing=".4"
+          font-weight="700" fill="#4a4f57" stroke="none">${efEsc(efTruncate(name, 13))}</text>
   </g>`;
 }
 
@@ -797,9 +828,26 @@ class EcoflowFlowCard extends HTMLElement {
     // Straight down the column. The inverter's own labels sit above it rather than
     // below precisely so this link has a clear run.
     const batColour = charging ? EF_COLORS.charge : EF_COLORS.discharge;
-    parts.push(
-      drawFlow(charging ? efLine(cx1, vTop, cx1, vBot) : efLine(cx1, vBot, cx1, vTop), bat, batColour)
-    );
+    // A second station reaches the inverter through its own microinverter. One
+    // straight line would claim it feeds the inverter directly, so the link is
+    // cut in two: the DC side below the device, the AC side above it.
+    const viaName = c.battery_through_name || "PowerStream";
+    const viaOn = !!(c.battery_through_entity || c.battery_through_name);
+    const via = efWatts(hass, c.battery_through_entity);
+    const vMid = (vTop + vBot) / 2;
+    const vLo = vMid + EF_THROUGH_H / 2 + 5;
+    const vHi = vMid - EF_THROUGH_H / 2 - 5;
+    if (viaOn) {
+      parts.push(drawFlow(charging ? efLine(cx1, vLo, cx1, vBot) : efLine(cx1, vBot, cx1, vLo), bat, batColour));
+      parts.push(
+        drawFlow(charging ? efLine(cx1, vTop, cx1, vHi) : efLine(cx1, vHi, cx1, vTop),
+                 via === null ? bat : via, batColour)
+      );
+    } else {
+      parts.push(
+        drawFlow(charging ? efLine(cx1, vTop, cx1, vBot) : efLine(cx1, vBot, cx1, vTop), bat, batColour)
+      );
+    }
     parts.push(flow(cx0 + edge, ry1, cx1 - batBox.hw - EF_GAP, ry1, grid, EF_COLORS.grid, false));
     parts.push(flow(cx1 + batBox.hw + EF_GAP, ry1, cx2 - edge, ry1, outs, EF_COLORS.outputs, false));
 
@@ -809,7 +857,12 @@ class EcoflowFlowCard extends HTMLElement {
 
     parts.push(flabel((cx0 + cx1) / 2, ry0 - 12, efFormat(solar, dec)));
     parts.push(flabel((cx1 + cx2) / 2, ry0 - 12, efFormat(inv, dec)));
-    parts.push(flabel(cx1 + 14, (vTop + vBot) / 2 + 4, efFormat(batMag, dec), "start"));
+    if (viaOn) {
+      parts.push(flabel(cx1 + 32, (vBot + vLo) / 2 + 3, efFormat(batMag, dec), "start"));
+      if (via !== null) parts.push(flabel(cx1 + 32, (vTop + vHi) / 2 + 3, efFormat(via, dec), "start"));
+    } else {
+      parts.push(flabel(cx1 + 14, vMid + 4, efFormat(batMag, dec), "start"));
+    }
     parts.push(flabel((cx0 + cx1) / 2, ry1 - 12, efFormat(grid, dec)));
     parts.push(flabel((cx1 + cx2) / 2, ry1 - 12, efFormat(outs, dec)));
 
@@ -954,6 +1007,8 @@ class EcoflowFlowCard extends HTMLElement {
         node(cx1, ry1, EF_ICONS.battery, batColor, socLabel, t.battery, batState, c.soc_entity, false)
       );
     }
+
+    if (viaOn) parts.push(wrapNode(efDrawThrough(cx1, vMid, viaName), c.battery_through_entity, via !== null && Math.abs(via) < 0.5));
 
     parts.push(
       node(cx2, ry1, EF_ICONS.outputs, EF_COLORS.outputs, efFormat(outs, dec), t.outputs, "", c.outputs_entity || (c.output_entities || [])[0], outs === null || Math.abs(outs) < 0.5)
@@ -1224,6 +1279,10 @@ class EcoflowFlowCardEditor extends HTMLElement {
     hint(t.batteryHint);
     add(this._row(t.batteryInvert, this._switch("battery_invert", c.battery_invert)));
     add(this._row(t.socEntity, this._entityPicker("soc_entity", c.soc_entity)));
+    add(this._row(t.batteryThroughName, this._text("battery_through_name", c.battery_through_name)));
+    add(this._row(t.batteryThroughEntity,
+      this._entityPicker("battery_through_entity", c.battery_through_entity)));
+    hint(t.batteryThroughHint);
 
     sec(t.secGrid);
     add(this._row(t.gridEntity, this._entityPicker("grid_entity", c.grid_entity)));
