@@ -43,6 +43,23 @@ Cette card dessine la vraie topologie :
 Deux rangées, cinq flux, et un seul est bidirectionnel : la liaison onduleur ↔ batterie. Aucun
 capteur que vous n'avez pas n'est exigé.
 
+### Et avec un STREAM
+
+Un STREAM n'est pas une PowerStream : l'onduleur **et** la batterie sont dans le même boîtier, il
+se recharge sur la prise murale, et une seconde station peut lui être couplée en CA par un
+micro-onduleur branché sur une de ses prises. Les mêmes deux rangées suffisent, à condition que le
+nœud onduleur porte sa propre charge :
+
+```
+  ☀ Solaire ────→ [STREAM Ultra 64 %] ←───→ 🏠 Maison / secteur
+                           ↑
+  ⚡ Réseau  ────→ [  Station 68 %   ] ────→ 🔌 Sorties
+```
+
+`inverter_device: stream_ultra` dessine le boîtier et y affiche sa charge. La liaison vers la
+maison devient bidirectionnelle dès que le capteur de sortie est signé : négatif, c'est le secteur
+qui alimente l'onduleur, et la flèche se retourne.
+
 ## Fonctionnalités
 
 - **La vraie chaîne, pas un gabarit** : strings solaires → onduleur → maison en haut, charge
@@ -120,12 +137,38 @@ home_consumers:
 rated_power: 800
 ```
 
+Pour une chaîne STREAM, avec les panneaux sur le STREAM et une seconde station couplée en CA :
+
+```yaml
+type: custom:ecoflow-powerstream-flow-card
+inverter_device: stream_ultra
+solar_entity: sensor.stream_ultra_power_pv_sum
+inverter_entity: sensor.stream_ultra_power_ac
+inverter_soc_entity: sensor.stream_ultra_power_battery_soc
+inverter_battery_power_entity: sensor.stream_ultra_power_battery
+inverter_energy_entity: sensor.stream_ultra_stored_energy
+battery_power_entity: sensor.powerstream_battery_input_watts
+soc_entity: sensor.delta_pro_battery_level
+grid_entity: sensor.delta_pro_ac_in_power
+show_strings: false
+rated_power: 800
+```
+
+
 | Option | Défaut | Description |
 |---|---|---|
 | `solar_entity` | auto | Puissance solaire totale entrant dans le MPPT de l'onduleur |
 | `solar_1_entity` / `solar_2_entity` | auto | Puissance par string, affichée sous le nœud solaire |
 | `inverter_entity` | auto | Sortie de l'onduleur injectée dans la maison |
 | `rated_power` | `800` | Plafond de l'onduleur en W — cadre l'animation et le calcul de marge |
+| `inverter_device` | `powerstream` | Dessin du nœud onduleur : `powerstream`, `stream_ultra` ou `icon` |
+| `inverter_invert` | `false` | Inverser le signe de `inverter_entity` |
+| `inverter_soc_entity` | auto | Charge de la batterie intégrée à l'onduleur : un STREAM en a une, pas une PowerStream |
+| `inverter_battery_power_entity` | auto | Puissance **signée** de cette batterie intégrée : positif = charge |
+| `inverter_battery_invert` | `false` | Inverser cette convention de signe |
+| `inverter_energy_entity` | auto | Énergie stockée dans la batterie intégrée, ajoutée au sous-titre de l'onduleur |
+| `house_grid_entity` | — | Compteur général de la maison, **signé** : positif = soutiré, négatif = injecté |
+| `house_grid_invert` | `false` | Inverser cette convention de signe |
 | `battery_power_entity` | auto | Puissance batterie **signée** : négatif = charge, positif = décharge |
 | `battery_invert` | `false` | Inverser cette convention de signe |
 | `soc_entity` | auto | État de charge de la batterie (%) |
@@ -174,6 +217,18 @@ de l'onduleur :
 
 Si votre capteur va dans l'autre sens, mettez `battery_invert: true` plutôt que de fabriquer un
 template.
+
+Un STREAM compte deux capteurs signés de plus, et ils ne suivent pas la même convention :
+
+- `inverter_battery_power_entity` : **positif** = la batterie intégrée se charge, l'inverse de
+  l'entrée CC de la PowerStream. `inverter_battery_invert: true` si votre modèle fait le contraire.
+- `inverter_entity` : **négatif** = le secteur alimente l'onduleur, par exemple quand il recharge
+  sa batterie sur la prise. La flèche se retourne et prend la couleur réseau.
+
+⚠️ Sur un STREAM lu par `tolwi/hassio-ecoflow-cloud`, les capteurs n'ont pas tous la même cadence :
+`power_pv_sum`, `power_battery` et `power_battery_soc` arrivent toutes les 5 secondes, alors que
+`power_ac`, `in_power` et `out_power` ne bougent qu'une fois par minute. Les flux issus des deux
+familles ne tombent donc pas d'accord à la seconde près : c'est la source, pas la card.
 
 ## Licence
 

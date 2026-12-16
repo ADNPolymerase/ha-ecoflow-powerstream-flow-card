@@ -183,6 +183,41 @@
 
   for (const [name, states] of Object.entries(SCENES)) put(name, states);
 
+  // A STREAM chain: panels on the STREAM, a second station AC-coupled to it
+  // through a PowerStream, and the mains charging that station.
+  const ULTRA_CFG = {
+    inverter_device: "stream_ultra",
+    solar_entity: "sensor.stream_ultra_power_pv_sum",
+    inverter_entity: "sensor.stream_ultra_power_ac",
+    inverter_soc_entity: "sensor.stream_ultra_power_battery_soc",
+    inverter_battery_power_entity: "sensor.stream_ultra_power_battery",
+    inverter_energy_entity: "sensor.stream_ultra_stored_energy",
+    house_grid_entity: "sensor.house_meter",
+    show_strings: false,
+  };
+  const ultraStates = (pv, ac, soc, bat, wh, meter) => ({
+    "sensor.stream_ultra_power_pv_sum": S(pv, "W"),
+    "sensor.stream_ultra_power_ac": S(ac, "W"),
+    "sensor.stream_ultra_power_battery_soc": S(soc, "%"),
+    "sensor.stream_ultra_power_battery": S(bat, "W"),
+    "sensor.stream_ultra_stored_energy": S(wh, "Wh"),
+    "sensor.house_meter": S(meter, "W"),
+    "sensor.powerstream_battery_input_watts": S(260, "W"),
+    "sensor.delta_pro_battery_level": S(68, "%"),
+    "sensor.delta_pro_ac_in_power": S(0, "W"),
+    "sensor.delta_pro_ac_out_power": S(15, "W"),
+    "sensor.delta_pro_dc_out_power": S(2.3, "W"),
+    "sensor.prise_frigo_atelier_power": N(140, "W", "Prise frigo atelier Puissance"),
+    "sensor.prise_cave_power": N(0, "W", "Prise Cave Puissance"),
+  });
+
+  put("STREAM Ultra · injecting, house exporting",
+      ultraStates(612, 430, 64, 180, 1229, -290), ULTRA_CFG);
+  put("STREAM Ultra · charging from the mains, house importing",
+      ultraStates(0, -1050, 14, 1010, 269, 1340), ULTRA_CFG);
+  put("STREAM Ultra · icons", ultraStates(612, 430, 64, 180, 1229, -290),
+      { ...ULTRA_CFG, device_style: "icon" });
+
   // Same two states again, this time with the plain icon nodes.
   put("Icons — midday", SCENES["Midday — charging the battery · LED green"], { device_style: "icon" });
   put("Icons — night", SCENES["Night — battery feeds the house · LED green"], { device_style: "icon" });

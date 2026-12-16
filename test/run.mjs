@@ -157,15 +157,21 @@ const tag = t => built.filter(n => n.tagName === t).length;
 
 check('aucun mwc-list-item construit', tag('MWC-LIST-ITEM'), 0);
 check('aucun ha-select construit', tag('HA-SELECT'), 0);
-check('3 ha-selector construits (langue, style de nœuds, style de flux)',
-  tag('HA-SELECTOR'), 3);
+check('4 ha-selector construits (langue, onduleur, style de nœuds, style de flux)',
+  tag('HA-SELECTOR'), 4);
 
 const selectors = built.filter(n => n.tagName === 'HA-SELECTOR');
+// Addressed from the end: a new dropdown added above must not silently move
+// the assertion onto another control.
+const flowSel = selectors[selectors.length - 1];
 check('les options arrivent comme données, pas comme enfants inertes',
-  selectors[2]?.selector?.select?.options?.length, 2);
+  flowSel?.selector?.select?.options?.length, 2);
 check('les libellés des options sont traduits',
-  selectors[2]?.selector?.select?.options?.map(o => o.label).join(' / '),
+  flowSel?.selector?.select?.options?.map(o => o.label).join(' / '),
   'Pointes de flèche / Tirets');
+check('le choix du modèle d\'onduleur est traduit lui aussi',
+  selectors[1]?.selector?.select?.options?.map(o => o.label).join(' / '),
+  'PowerStream / STREAM Ultra / Icône');
 check('chaque ha-selector reçoit hass', selectors.every(s => !!s.hass), true);
 
 // The only textual occurrence left in the source must be prose, not a control.
@@ -401,5 +407,115 @@ function created(fn) {
   pick(pickers(nodes).find(n => n.value === 'sensor.solar_total'), 'sensor.autre');
   check('choisir une autre entité passe toujours', e._config.solar_entity, 'sensor.autre');
 }
+
+// ── 9. A STREAM Ultra: an inverter that carries its own battery ─────────────
+// The PowerStream has no battery of its own, so the battery node was always
+// the station below it. A STREAM is a different animal: inverter and battery in
+// one box, charging from the mains, with a second station AC-coupled to it. The
+// assertions are on geometry and on the drawing picked, because both failures
+// render perfectly while saying the wrong thing.
+
+const ULTRA = {
+  inverter_device              : 'stream_ultra',
+  inverter_soc_entity          : 'sensor.ultra_soc',
+  inverter_battery_power_entity: 'sensor.ultra_bat',
+  inverter_energy_entity       : 'sensor.ultra_wh',
+};
+const WH = v => ({ state: String(v), attributes: { unit_of_measurement: 'Wh' } });
+const ultraScene = (o = {}) => scene({
+  'sensor.ultra_soc': PCT(o.soc ?? 23),
+  'sensor.ultra_bat': W(o.bat ?? 0),
+  'sensor.ultra_wh' : WH(o.wh ?? 442),
+  ...o.rest,
+  ...o,
+});
+
+// Geometry of the row-1 right link, which moves with the inverter box width.
+const PS_OUT    = 'M 336 88 L 432 88';   // PowerStream box, inverter -> home
+const ULTRA_OUT = 'M 319 88 L 432 88';   // STREAM box, inverter -> home
+const ULTRA_IN  = 'M 432 88 L 319 88';   // STREAM box, mains -> inverter
+
+check('par défaut, le nœud onduleur reste une PowerStream',
+  /class="ef-led/.test(render(scene({ inv: 400 }))), true);
+check('par défaut, le dessin STREAM n\'apparaît pas',
+  /#c9a227/.test(render(scene({ inv: 400 }))), false);
+
+const ultra = render(ultraScene({ inv: 310, soc: 23, bat: 55 }), ULTRA);
+check('inverter_device: stream_ultra → le STREAM est dessiné', /#c9a227/.test(ultra), true);
+check('inverter_device: stream_ultra → plus de LED PowerStream',
+  /class="ef-led/.test(ultra), false);
+contains('le STREAM étant plus étroit, la liaison vers la maison part de plus à gauche',
+  ultra, ULTRA_OUT);
+
+// The level is the panel filling up, not a label: a wrong reading draws a
+// convincing box at the wrong height, so the height itself is asserted.
+// Matched on the translucent level rect, not on the panel behind it: both sit
+// at the same x and width, so a looser pattern silently measures the panel.
+const levelH = svg => Number((svg.match(
+  /x="256" y="[\d.]+" width="42" height="([\d.]+)"\s+rx="[\d.]+" fill="#[0-9a-f]{6}" opacity="\.32"/
+) || [])[1]);
+check('23 % → le panneau se remplit au quart (68 px de haut)', levelH(ultra), 15.6);
+check('80 % → le panneau se remplit aux quatre cinquièmes',
+  levelH(render(ultraScene({ soc: 80 }), ULTRA)), 54.4);
+check('0 % → aucun niveau dessiné',
+  Number.isNaN(levelH(render(ultraScene({ soc: 0 }), ULTRA))), true);
+contains('la charge de la batterie intégrée s\'affiche sur le panneau',
+  ultra, '23 %');
+contains('la puissance de la batterie intégrée est signée sur le panneau', ultra, '+55 W');
+contains('l\'énergie stockée complète le sous-titre de l\'onduleur', ultra, '442 Wh stored');
+
+// Sign convention of the built-in battery: positive charges it, the opposite of
+// the PowerStream's DC input. Only the wording can tell them apart here.
+contains('batterie intégrée négative → la puissance est affichée en décharge',
+  render(ultraScene({ bat: -120 }), ULTRA), '−120 W');
+contains('inverter_battery_invert → le même capteur change de sens',
+  render(ultraScene({ bat: -120 }), { ...ULTRA, inverter_battery_invert: true }), '+120 W');
+
+// A signed output sensor: the STREAM charging from the socket must draw the
+// link the other way, or the card claims it is exporting while it imports.
+contains('sortie onduleur positive → flux vers la maison',
+  render(ultraScene({ inv: 310 }), ULTRA), ULTRA_OUT);
+contains('sortie onduleur négative → flux inversé, le secteur alimente l\'onduleur',
+  render(ultraScene({ inv: -950 }), ULTRA), ULTRA_IN);
+// efFormat had two branches that disagreed on the sign, so both scales are
+// pinned here: under 1000 W it always absolutised, at or above it did not.
+check('sortie négative → étiquette en valeur absolue sous 1 kW',
+  /<text class="flabel" x="381"[^>]*>950 W<\/text>/.test(render(ultraScene({ inv: -950 }), ULTRA)), true);
+check('sortie négative → étiquette en valeur absolue au-dessus de 1 kW',
+  /<text class="flabel" x="381"[^>]*>1\.1 kW<\/text>/.test(render(ultraScene({ inv: -1050 }), ULTRA)), true);
+contains('compteur maison négatif en kW → pas de signe sur le nœud Maison',
+  render(scene({ inv: 400, 'sensor.meter': W(-1340) }), { house_grid_entity: 'sensor.meter' }),
+  '>1.3 kW<');
+
+contains('inverter_invert → le même capteur de sortie change de sens',
+  render(ultraScene({ inv: 310 }), { ...ULTRA, inverter_invert: true }), ULTRA_IN);
+
+check('sortie négative → le flux prend la couleur réseau',
+  chevronFill(render(ultraScene({ inv: -950 }), ULTRA), ULTRA_IN), '#8e9aaf');
+check('sortie négative → les pastilles ne sont plus alimentées',
+  /fill="#4a9eff"><animateMotion/.test(
+    render(ultraScene({ inv: -950, 'sensor.plug': W(60) }),
+      { ...ULTRA, home_consumers: ['sensor.plug'] })), false);
+
+// A PowerStream keeps its unsigned behaviour untouched.
+contains('une PowerStream sans batterie intégrée garde son tracé d\'origine',
+  render(scene({ inv: 400 })), PS_OUT);
+
+// ── 10. The whole-house meter ───────────────────────────────────────────────
+// Nothing measures the house until a meter is clamped at the panel. When one
+// is, the home node must stop repeating the injection and report the exchange.
+
+check('sans compteur maison, le nœud Maison répète l\'injection',
+  subs(render(scene({ inv: 400 }))).includes('injected'), true);
+
+const imp = render(scene({ inv: 400, 'sensor.meter': W(820) }),
+  { house_grid_entity: 'sensor.meter' });
+contains('compteur positif → soutirage affiché sur le nœud Maison', subs(imp).join('|'), 'imported 820 W');
+const exp = render(scene({ inv: 400, 'sensor.meter': W(-310) }),
+  { house_grid_entity: 'sensor.meter' });
+contains('compteur négatif → injection affichée sur le nœud Maison', subs(exp).join('|'), 'exported 310 W');
+contains('house_grid_invert → le même capteur change de sens',
+  subs(render(scene({ inv: 400, 'sensor.meter': W(-310) }),
+    { house_grid_entity: 'sensor.meter', house_grid_invert: true })).join('|'), 'imported 310 W');
 
 report();

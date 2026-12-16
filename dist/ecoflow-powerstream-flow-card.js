@@ -1,4 +1,4 @@
-const CARD_VERSION = "0.3.1";
+const CARD_VERSION = "0.4.0";
 
 console.info(
   "%c ECOFLOW-POWERSTREAM-FLOW-CARD %c v" + CARD_VERSION + " ",
@@ -22,6 +22,16 @@ const EF_T = {
     batteryHint: "By default negative = charging, positive = discharging.",
     batteryInvert: "Reverse the battery sign", socEntity: "State of charge",
     gridEntity: "Grid charging power",
+    inverterDevice: "Inverter model", devPowerstream: "PowerStream", devStreamUltra: "STREAM Ultra", devIcon: "Icon",
+    inverterHint: "A signed output sensor draws the link both ways: positive = the inverter feeds the house, negative = the mains feeds the inverter.",
+    inverterInvert: "Reverse the inverter output sign",
+    inverterSocEntity: "Built-in battery charge", inverterBatteryPowerEntity: "Built-in battery power (signed)",
+    inverterBatteryHint: "On a STREAM, positive = charging, negative = discharging. Leave empty for a PowerStream, which has no battery of its own.",
+    inverterBatteryInvert: "Reverse the built-in battery sign", inverterEnergyEntity: "Built-in battery stored energy",
+    houseGridEntity: "House grid meter (signed)",
+    houseGridHint: "Whole-house meter, such as a Shelly Pro 3EM at the panel. Positive = imported from the grid, negative = exported. Shown under the home node.",
+    houseGridInvert: "Reverse the house meter sign",
+    importing: "imported", exporting: "exported", stored: "stored",
     outputsEntity: "Pre-summed outputs sensor",
     outputEntities: "Output sensors (summed)",
     secConsumers: "Household loads", consumerEntities: "Metered plugs / loads", consumersHint: "Named loads the injection feeds, shown as chips off the home node. Informative only — nothing is subtracted, since no sensor measures the house. Up to 6.",
@@ -49,6 +59,16 @@ const EF_T = {
     batteryHint: "Par défaut négatif = charge, positif = décharge.",
     batteryInvert: "Inverser le signe de la batterie", socEntity: "État de charge",
     gridEntity: "Puissance de charge depuis le réseau",
+    inverterDevice: "Modèle d'onduleur", devPowerstream: "PowerStream", devStreamUltra: "STREAM Ultra", devIcon: "Icône",
+    inverterHint: "Un capteur de sortie signé trace le lien dans les deux sens : positif = l'onduleur alimente la maison, négatif = le secteur alimente l'onduleur.",
+    inverterInvert: "Inverser le signe de la sortie onduleur",
+    inverterSocEntity: "Charge de la batterie intégrée", inverterBatteryPowerEntity: "Puissance de la batterie intégrée (signée)",
+    inverterBatteryHint: "Sur un STREAM, positif = charge, négatif = décharge. À laisser vide pour une PowerStream, qui n'a pas de batterie.",
+    inverterBatteryInvert: "Inverser le signe de la batterie intégrée", inverterEnergyEntity: "Énergie stockée dans la batterie intégrée",
+    houseGridEntity: "Compteur réseau de la maison (signé)",
+    houseGridHint: "Compteur général, par exemple un Shelly Pro 3EM au tableau. Positif = soutiré au réseau, négatif = injecté. Affiché sous le nœud Maison.",
+    houseGridInvert: "Inverser le signe du compteur maison",
+    importing: "soutiré", exporting: "injecté", stored: "stocké",
     outputsEntity: "Capteur de sorties déjà totalisé",
     outputEntities: "Capteurs de sortie (additionnés)",
     secConsumers: "Consommateurs maison", consumerEntities: "Prises / charges mesurées", consumersHint: "Charges nommées que l'injection alimente, affichées en pastilles reliées au nœud Maison. Purement indicatif — rien n'est soustrait, aucun capteur ne mesure la maison. 6 maximum.",
@@ -76,6 +96,16 @@ const EF_T = {
     batteryHint: "Standard: negativ = laden, positiv = entladen.",
     batteryInvert: "Vorzeichen der Batterie umkehren", socEntity: "Ladezustand",
     gridEntity: "Ladeleistung aus dem Netz",
+    inverterDevice: "Wechselrichter-Modell", devPowerstream: "PowerStream", devStreamUltra: "STREAM Ultra", devIcon: "Symbol",
+    inverterHint: "Ein vorzeichenbehafteter Ausgangssensor zeichnet die Verbindung in beide Richtungen: positiv = der Wechselrichter speist das Haus, negativ = das Netz speist den Wechselrichter.",
+    inverterInvert: "Vorzeichen des Wechselrichter-Ausgangs umkehren",
+    inverterSocEntity: "Ladezustand der internen Batterie", inverterBatteryPowerEntity: "Leistung der internen Batterie (vorzeichenbehaftet)",
+    inverterBatteryHint: "Beim STREAM: positiv = laden, negativ = entladen. Für eine PowerStream leer lassen, sie hat keine eigene Batterie.",
+    inverterBatteryInvert: "Vorzeichen der internen Batterie umkehren", inverterEnergyEntity: "Gespeicherte Energie der internen Batterie",
+    houseGridEntity: "Hauszähler (vorzeichenbehaftet)",
+    houseGridHint: "Zähler für das ganze Haus, zum Beispiel ein Shelly Pro 3EM im Verteiler. Positiv = Bezug aus dem Netz, negativ = Einspeisung. Wird unter dem Haus-Knoten angezeigt.",
+    houseGridInvert: "Vorzeichen des Hauszählers umkehren",
+    importing: "bezogen", exporting: "eingespeist", stored: "gespeichert",
     outputsEntity: "Bereits summierter Ausgangssensor",
     outputEntities: "Ausgangssensoren (summiert)",
     secConsumers: "Hauslasten", consumerEntities: "Gemessene Steckdosen / Lasten", consumersHint: "Benannte Lasten, die die Einspeisung versorgt, als Chips am Hausknoten. Nur informativ — nichts wird abgezogen, da kein Sensor das Haus misst. Maximal 6.",
@@ -103,6 +133,16 @@ const EF_T = {
     batteryHint: "Por defecto negativo = carga, positivo = descarga.",
     batteryInvert: "Invertir el signo de la batería", socEntity: "Estado de carga",
     gridEntity: "Potencia de carga desde la red",
+    inverterDevice: "Modelo de inversor", devPowerstream: "PowerStream", devStreamUltra: "STREAM Ultra", devIcon: "Icono",
+    inverterHint: "Un sensor de salida con signo dibuja el enlace en ambos sentidos: positivo = el inversor alimenta la casa, negativo = la red alimenta el inversor.",
+    inverterInvert: "Invertir el signo de la salida del inversor",
+    inverterSocEntity: "Carga de la batería integrada", inverterBatteryPowerEntity: "Potencia de la batería integrada (con signo)",
+    inverterBatteryHint: "En un STREAM, positivo = carga, negativo = descarga. Déjalo vacío para una PowerStream, que no tiene batería propia.",
+    inverterBatteryInvert: "Invertir el signo de la batería integrada", inverterEnergyEntity: "Energía almacenada en la batería integrada",
+    houseGridEntity: "Contador de red de la casa (con signo)",
+    houseGridHint: "Contador general, por ejemplo un Shelly Pro 3EM en el cuadro. Positivo = importado de la red, negativo = exportado. Se muestra bajo el nodo Casa.",
+    houseGridInvert: "Invertir el signo del contador de la casa",
+    importing: "importado", exporting: "exportado", stored: "almacenado",
     outputsEntity: "Sensor de salidas ya sumado",
     outputEntities: "Sensores de salida (sumados)",
     secConsumers: "Cargas de la casa", consumerEntities: "Enchufes / cargas medidas", consumersHint: "Cargas con nombre que alimenta la inyección, mostradas como fichas junto al nodo Casa. Solo informativo — no se resta nada, ningún sensor mide la casa. Máximo 6.",
@@ -130,6 +170,16 @@ const EF_T = {
     batteryHint: "Per impostazione predefinita negativo = carica, positivo = scarica.",
     batteryInvert: "Invertire il segno della batteria", socEntity: "Stato di carica",
     gridEntity: "Potenza di carica dalla rete",
+    inverterDevice: "Modello di inverter", devPowerstream: "PowerStream", devStreamUltra: "STREAM Ultra", devIcon: "Icona",
+    inverterHint: "Un sensore di uscita con segno disegna il collegamento nei due sensi: positivo = l'inverter alimenta la casa, negativo = la rete alimenta l'inverter.",
+    inverterInvert: "Inverti il segno dell'uscita dell'inverter",
+    inverterSocEntity: "Carica della batteria integrata", inverterBatteryPowerEntity: "Potenza della batteria integrata (con segno)",
+    inverterBatteryHint: "Su uno STREAM, positivo = carica, negativo = scarica. Lascia vuoto per una PowerStream, che non ha una batteria propria.",
+    inverterBatteryInvert: "Inverti il segno della batteria integrata", inverterEnergyEntity: "Energia immagazzinata nella batteria integrata",
+    houseGridEntity: "Contatore di rete della casa (con segno)",
+    houseGridHint: "Contatore generale, per esempio uno Shelly Pro 3EM nel quadro. Positivo = prelevato dalla rete, negativo = immesso. Mostrato sotto il nodo Casa.",
+    houseGridInvert: "Inverti il segno del contatore di casa",
+    importing: "prelevato", exporting: "immesso", stored: "immagazzinato",
     outputsEntity: "Sensore uscite già totalizzato",
     outputEntities: "Sensori di uscita (sommati)",
     secConsumers: "Carichi domestici", consumerEntities: "Prese / carichi misurati", consumersHint: "Carichi con nome alimentati dall'immissione, mostrati come chip accanto al nodo Casa. Solo informativo — non viene sottratto nulla, nessun sensore misura la casa. Massimo 6.",
@@ -157,6 +207,16 @@ const EF_T = {
     batteryHint: "Standaard negatief = laden, positief = ontladen.",
     batteryInvert: "Teken van de accu omkeren", socEntity: "Laadtoestand",
     gridEntity: "Laadvermogen vanaf het net",
+    inverterDevice: "Omvormermodel", devPowerstream: "PowerStream", devStreamUltra: "STREAM Ultra", devIcon: "Pictogram",
+    inverterHint: "Een uitgangssensor met teken tekent de verbinding beide kanten op: positief = de omvormer voedt het huis, negatief = het net voedt de omvormer.",
+    inverterInvert: "Teken van de omvormeruitgang omkeren",
+    inverterSocEntity: "Lading van de ingebouwde accu", inverterBatteryPowerEntity: "Vermogen van de ingebouwde accu (met teken)",
+    inverterBatteryHint: "Bij een STREAM: positief = laden, negatief = ontladen. Laat leeg voor een PowerStream, die geen eigen accu heeft.",
+    inverterBatteryInvert: "Teken van de ingebouwde accu omkeren", inverterEnergyEntity: "Opgeslagen energie in de ingebouwde accu",
+    houseGridEntity: "Netmeter van het huis (met teken)",
+    houseGridHint: "Meter voor het hele huis, bijvoorbeeld een Shelly Pro 3EM in de kast. Positief = afgenomen van het net, negatief = ingevoed. Wordt onder het knooppunt Huis getoond.",
+    houseGridInvert: "Teken van de huismeter omkeren",
+    importing: "afgenomen", exporting: "ingevoed", stored: "opgeslagen",
     outputsEntity: "Reeds getotaliseerde uitgangssensor",
     outputEntities: "Uitgangssensoren (opgeteld)",
     secConsumers: "Huisverbruikers", consumerEntities: "Gemeten stekkers / belastingen", consumersHint: "Benoemde belastingen die de invoeding voedt, getoond als chips bij de huisknoop. Alleen informatief — er wordt niets afgetrokken, geen sensor meet het huis. Maximaal 6.",
@@ -193,6 +253,10 @@ const EF_DEFAULTS = {
   decimals: 0,
   clickable: true,
   battery_invert: false,
+  inverter_device: "powerstream",
+  inverter_invert: false,
+  inverter_battery_invert: false,
+  house_grid_invert: false,
 };
 
 /* ------------------------------------------------------------------ helpers */
@@ -230,10 +294,14 @@ function efSum(hass, ids) {
   return total;
 }
 
+// Magnitudes only: direction is carried by the arrow, never by a minus sign.
+// The two branches used to disagree — below 1000 W the value was absolute, at or
+// above it kept its sign — so a signed sensor printed "-1.1 kW" next to an arrow
+// already pointing the other way.
 function efFormat(w, decimals) {
   if (w === null) return "—";
   const a = Math.abs(w);
-  if (a >= 1000) return (w / 1000).toFixed(1).replace(/\.0$/, "") + " kW";
+  if (a >= 1000) return (a / 1000).toFixed(1).replace(/\.0$/, "") + " kW";
   return a.toFixed(decimals) + " W";
 }
 
@@ -352,10 +420,14 @@ function efPick(ids, patterns) {
 }
 
 const EF_PATTERNS = {
-  solar_entity: [/^sensor\..*_solar_total$/, /^sensor\..*solar.*_watts$/],
+  solar_entity: [/^sensor\..*_solar_total$/, /^sensor\..*solar.*_watts$/, /^sensor\..*_power_pv_sum$/],
   solar_1_entity: [/^sensor\..*_solar_1_watts$/],
   solar_2_entity: [/^sensor\..*_solar_2_watts$/],
-  inverter_entity: [/^sensor\..*_inverter_output_watts$/],
+  inverter_entity: [/^sensor\..*_inverter_output_watts$/, /^sensor\..*stream.*_power_ac$/],
+  // A STREAM carries its own battery, so it fills the inverter-side keys too.
+  inverter_soc_entity: [/^sensor\..*stream.*_power_battery_soc$/, /^sensor\..*stream.*_battery_level$/],
+  inverter_battery_power_entity: [/^sensor\..*stream.*_power_battery$/],
+  inverter_energy_entity: [/^sensor\..*stream.*_stored_energy$/],
   smart_plug_entity: [/^sensor\..*_smart_plug_loads$/],
   battery_power_entity: [/^sensor\..*_battery_input_watts$/],
   soc_entity: [/^sensor\..*delta.*_battery_level$/, /^sensor\..*_battery_level$/],
@@ -413,6 +485,7 @@ const EF_COLORS = {
 const EF_BOX = {
   icon: { hw: EF_R, top: EF_R, bottom: EF_R },
   powerstream: { hw: 46, top: 32, bottom: 21 },
+  stream_ultra: { hw: 29, top: 44, bottom: 44 },
   deltapro: { hw: 34, top: 46, bottom: 40 },
 };
 
@@ -481,6 +554,54 @@ function efDrawDeltaPro(cx, cy, label, socColor) {
     <rect x="${cx - 24}" y="${cy + 2}" width="48" height="25" rx="4" fill="#212429"/>
     ${socket(-11, 9)}${socket(11, 9)}${socket(-11, 20)}${socket(11, 20)}
     <rect x="${cx - 30}" y="${cy + 29}" width="60" height="7" rx="3.5" fill="url(#efCap)"/>
+  </g>`;
+}
+
+// The STREAM Ultra: a tall plug-in battery tower. Dark shell, perforated top
+// cap, handle recess on the shoulder, side rails, and a big brushed front panel
+// with deeply rounded corners taking up the left two thirds. The real unit has
+// no display, so the state of charge is the panel filling up rather than an
+// invented screen.
+function efDrawStreamUltra(cx, cy, label, socColor, pct, powerLabel) {
+  const w = 58, h = 88;
+  const x = cx - w / 2, y = cy - h / 2;
+  const px = x + 5, pw = 42, py = y + 11, ph = 68;
+  const mid = px + pw / 2;
+  const fill = Math.max(0, Math.min(100, Number(pct) || 0)) / 100;
+  const fh = ph * fill;
+  // The level is a rounded rect anchored to the panel bottom rather than a
+  // clipPath: two cards on one dashboard would share the clip id and one of
+  // them would get the other's level.
+  const frx = Math.min(11, fh / 2);
+  const vents = Array.from(
+    { length: 8 },
+    (_, i) => `<circle cx="${x + 12 + i * 4.6}" cy="${y + 5}" r="1" fill="#6b717a"/>`
+  ).join("");
+  const rails = [0, 1, 2]
+    .map((i) => `<rect x="${x + w - 8}" y="${y + 44 + i * 10}" width="5" height="3.5" rx="1.7" fill="#1f2226"/>`)
+    .join("");
+  return `<g>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="11" fill="#2b2e33"/>
+    <rect x="${x}" y="${y}" width="${w}" height="11" rx="5.5" fill="#3b3f46"/>
+    ${vents}
+    <rect x="${x + w - 10.5}" y="${y + 18}" width="7" height="11" rx="3" fill="#1b1d20"/>
+    ${rails}
+    <rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="11" fill="url(#efAlu)"
+          stroke="#9aa1aa" stroke-width=".8"/>
+    ${fh > 0.5
+      ? `<rect x="${px}" y="${(py + ph - fh).toFixed(1)}" width="${pw}" height="${fh.toFixed(1)}"
+               rx="${frx.toFixed(1)}" fill="${socColor}" opacity=".32"/>`
+      : ""}
+    <rect x="${px + pw - 3.2}" y="${py + 16}" width="2" height="10" rx="1" fill="#c9a227"/>
+    <text x="${px + 6}" y="${py + 26}" font-size="4.6" letter-spacing=".8" font-weight="700"
+          fill="#9aa1aa" stroke="none"
+          transform="rotate(-90 ${px + 6} ${py + 26})">ECOFLOW</text>
+    <text x="${mid}" y="${cy + 3}" text-anchor="middle" font-size="13" font-weight="700"
+          fill="#2f343b" stroke="none">${efEsc(label)}</text>
+    ${powerLabel
+      ? `<text x="${mid}" y="${cy + 16}" text-anchor="middle" font-size="8.5"
+               fill="#5b616a" stroke="none">${efEsc(powerLabel)}</text>`
+      : ""}
   </g>`;
 }
 
@@ -588,9 +709,24 @@ class EcoflowFlowCard extends HTMLElement {
     const solar = efWatts(hass, c.solar_entity);
     const s1 = efWatts(hass, c.solar_1_entity);
     const s2 = efWatts(hass, c.solar_2_entity);
-    const inv = efWatts(hass, c.inverter_entity);
+    let inv = efWatts(hass, c.inverter_entity);
+    if (inv !== null && c.inverter_invert) inv = -inv;
     const grid = efWatts(hass, c.grid_entity);
     const soc = efNum(hass, c.soc_entity);
+
+    // A STREAM is an inverter with a battery inside it, so the inverter node
+    // carries its own state of charge instead of borrowing the battery node.
+    const invSoc = efNum(hass, c.inverter_soc_entity);
+    let invBat = efWatts(hass, c.inverter_battery_power_entity);
+    if (invBat !== null && c.inverter_battery_invert) invBat = -invBat;
+    const invStored = efNum(hass, c.inverter_energy_entity);
+    let hgrid = efWatts(hass, c.house_grid_entity);
+    if (hgrid !== null && c.house_grid_invert) hgrid = -hgrid;
+
+    // Level colour, deliberately separate from any charge-state colour: a full
+    // battery sitting idle must not read as "inactive".
+    const efSocColor = (v) =>
+      v === null ? "#9aa1aa" : v < 20 ? "#ef5350" : v < 50 ? "#ffb020" : "#3ddc84";
 
     let bat = efWatts(hass, c.battery_power_entity);
     if (bat !== null && c.battery_invert) bat = -bat;
@@ -640,7 +776,8 @@ class EcoflowFlowCard extends HTMLElement {
     const [cx0, cx1, cx2] = EF_COLS;
     const [ry0, ry1] = EF_ROWS;
     const asDevice = c.device_style !== "icon";
-    const invBox = asDevice ? EF_BOX.powerstream : EF_BOX.icon;
+    const invDevice = asDevice ? c.inverter_device || EF_DEFAULTS.inverter_device : "icon";
+    const invBox = EF_BOX[invDevice] || EF_BOX.icon;
     const batBox = asDevice ? EF_BOX.deltapro : EF_BOX.icon;
     const edge = EF_R + EF_GAP;
 
@@ -648,7 +785,14 @@ class EcoflowFlowCard extends HTMLElement {
     const vBot = ry1 - batBox.top - EF_GAP;
 
     parts.push(flow(cx0 + edge, ry0, cx1 - invBox.hw - EF_GAP, ry0, solar, EF_COLORS.solar, false));
-    parts.push(flow(cx1 + invBox.hw + EF_GAP, ry0, cx2 - edge, ry0, inv, EF_COLORS.home, false));
+    // A signed output sensor runs the link both ways. A STREAM reports its mains
+    // side that way: negative means the mains is feeding the inverter, which is
+    // what happens when it charges from the socket.
+    const invDrawing = inv !== null && inv < -0.5;
+    parts.push(
+      flow(cx1 + invBox.hw + EF_GAP, ry0, cx2 - edge, ry0, inv,
+           invDrawing ? EF_COLORS.grid : EF_COLORS.home, invDrawing)
+    );
 
     // Straight down the column. The inverter's own labels sit above it rather than
     // below precisely so this link has a clear run.
@@ -708,11 +852,12 @@ class EcoflowFlowCard extends HTMLElement {
     // Headline is the share of the rated ceiling, so the node adds something the
     // home node and the flow label do not already say.
     const invPct = inv === null ? null : Math.max(0, Math.min(999, (Math.abs(inv) / rated) * 100));
-    const invSub = `${efFormat(inv, dec)} / ${rated} W`;
-    if (asDevice) {
+    let invSub = `${efFormat(inv, dec)} / ${rated} W`;
+    if (invStored !== null) invSub += ` \u00b7 ${Math.round(invStored)} Wh ${t.stored}`;
+    if (invDevice === "powerstream") {
       // Reproduce the documented LED states we can actually derive.
       const plugs = efWatts(hass, c.smart_plug_entity);
-      const injecting = inv !== null && Math.abs(inv) > 0.5;
+      const injecting = inv !== null && inv > 0.5;
       const takingPower = (solar !== null && solar > 0.5) || charging;
       let led = EF_LED.off;
       if (inv === null && solar === null && bat === null) led = EF_LED.off;
@@ -725,6 +870,26 @@ class EcoflowFlowCard extends HTMLElement {
           efDrawPowerStream(cx1, ry0, led, breathing) +
             labelsAbove(cx1, ry0, invBox.top, t.inverter, invSub),
           c.inverter_entity,
+          false
+        )
+      );
+    } else if (invDevice === "stream_ultra") {
+      // Charge state is read off the built-in battery, not off the house link:
+      // a STREAM can sit at 80 % while injecting nothing at all.
+      const invPct2 = invSoc === null ? 0 : Math.max(0, Math.min(100, invSoc));
+      parts.push(
+        wrapNode(
+          efDrawStreamUltra(
+            cx1,
+            ry0,
+            invSoc === null ? "\u2014" : `${Math.round(invPct2)} %`,
+            efSocColor(invSoc),
+            invPct2,
+            invBat === null || Math.abs(invBat) < 0.5
+              ? ""
+              : `${invBat > 0 ? "+" : "\u2212"}${efFormat(Math.abs(invBat), dec)}`
+          ) + labelsAbove(cx1, ry0, invBox.top, t.inverter, invSub),
+          c.inverter_soc_entity || c.inverter_entity,
           false
         )
       );
@@ -742,8 +907,18 @@ class EcoflowFlowCard extends HTMLElement {
       );
     }
 
+    // With a whole-house meter the home node reports the real exchange with the
+    // grid; without one it can only repeat what the inverter injects.
+    const homeSub =
+      hgrid !== null
+        ? `${hgrid >= 0 ? t.importing : t.exporting} ${efFormat(Math.abs(hgrid), dec)}`
+        : invDrawing
+        ? t.importing
+        : t.injected;
     parts.push(
-      node(cx2, ry0, EF_ICONS.home, EF_COLORS.home, efFormat(inv, dec), t.home, t.injected, c.inverter_entity, inv !== null && Math.abs(inv) < 0.5)
+      node(cx2, ry0, EF_ICONS.home, EF_COLORS.home, efFormat(hgrid !== null ? hgrid : inv, dec),
+           t.home, homeSub, c.house_grid_entity || c.inverter_entity,
+           hgrid !== null ? Math.abs(hgrid) < 0.5 : inv !== null && Math.abs(inv) < 0.5)
     );
 
     parts.push(
@@ -753,10 +928,7 @@ class EcoflowFlowCard extends HTMLElement {
     const batColor = bat === null || Math.abs(bat) < 0.5 ? EF_COLORS.inverter : charging ? EF_COLORS.charge : EF_COLORS.discharge;
     const batState = bat === null ? t.unavailable : Math.abs(bat) < 0.5 ? t.idle : charging ? t.charging : t.discharging;
     const pct = soc === null ? 0 : Math.max(0, Math.min(100, soc));
-    // Level colour, deliberately separate from the charge-state colour: a full
-    // battery sitting idle must not read as "inactive".
-    const socColor =
-      soc === null ? "#9aa1aa" : pct < 20 ? "#ef5350" : pct < 50 ? "#ffb020" : "#3ddc84";
+    const socColor = efSocColor(soc);
     const socLabel = soc === null ? "—" : `${Math.round(pct)} %`;
 
     if (asDevice) {
@@ -1030,10 +1202,22 @@ class EcoflowFlowCardEditor extends HTMLElement {
     add(this._row(t.solar2Entity, this._entityPicker("solar_2_entity", c.solar_2_entity)));
 
     sec(t.secInverter);
+    add(this._row(t.inverterDevice,
+      this._select("inverter_device", c.inverter_device,
+        [["powerstream", t.devPowerstream], ["stream_ultra", t.devStreamUltra], ["icon", t.devIcon]],
+        "powerstream")));
     add(this._row(t.inverterEntity, this._entityPicker("inverter_entity", c.inverter_entity)));
+    hint(t.inverterHint);
+    add(this._row(t.inverterInvert, this._switch("inverter_invert", c.inverter_invert)));
     add(this._row(t.ratedPower, this._text("rated_power", c.rated_power, "number")));
     add(this._row(t.smartPlugEntity, this._entityPicker("smart_plug_entity", c.smart_plug_entity)));
     hint(t.ledHint);
+    add(this._row(t.inverterSocEntity, this._entityPicker("inverter_soc_entity", c.inverter_soc_entity)));
+    add(this._row(t.inverterBatteryPowerEntity,
+      this._entityPicker("inverter_battery_power_entity", c.inverter_battery_power_entity)));
+    hint(t.inverterBatteryHint);
+    add(this._row(t.inverterBatteryInvert, this._switch("inverter_battery_invert", c.inverter_battery_invert)));
+    add(this._row(t.inverterEnergyEntity, this._entityPicker("inverter_energy_entity", c.inverter_energy_entity)));
 
     sec(t.secBattery);
     add(this._row(t.batteryPowerEntity, this._entityPicker("battery_power_entity", c.battery_power_entity)));
@@ -1043,6 +1227,9 @@ class EcoflowFlowCardEditor extends HTMLElement {
 
     sec(t.secGrid);
     add(this._row(t.gridEntity, this._entityPicker("grid_entity", c.grid_entity)));
+    add(this._row(t.houseGridEntity, this._entityPicker("house_grid_entity", c.house_grid_entity)));
+    hint(t.houseGridHint);
+    add(this._row(t.houseGridInvert, this._switch("house_grid_invert", c.house_grid_invert)));
 
     sec(t.secOutputs);
     add(this._row(t.outputsEntity, this._entityPicker("outputs_entity", c.outputs_entity)));
@@ -1135,7 +1322,7 @@ window.customCards = window.customCards || [];
 window.customCards.push({
   type: "ecoflow-powerstream-flow-card",
   name: "EcoFlow PowerStream Flow Card",
-  description: "Animated power flow for an EcoFlow PowerStream + battery chain: strings, inverter, battery and outputs.",
+  description: "Animated power flow for an EcoFlow PowerStream or STREAM chain: strings, inverter, batteries and outputs.",
   preview: true,
   documentationURL: "https://github.com/ADNPolymerase/ha-ecoflow-powerstream-flow-card",
 });

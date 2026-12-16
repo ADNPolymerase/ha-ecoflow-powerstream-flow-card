@@ -42,6 +42,22 @@ This card draws the real topology instead:
 Two rows, five flows, and only one of them is bidirectional — the link between the inverter and
 the battery. No sensor you do not have is required.
 
+### And with a STREAM
+
+A STREAM is not a PowerStream: inverter **and** battery live in the same box, it recharges from the
+wall socket, and a second station can be AC-coupled to it through a microinverter plugged into one
+of its own sockets. The same two rows still hold, provided the inverter node carries its own charge:
+
+```
+  ☀ Solar ─────→ [STREAM Ultra 64 %] ←───→ 🏠 Home / mains
+                           ↑
+  ⚡ Grid  ─────→ [  Station 68 %   ] ────→ 🔌 Outputs
+```
+
+`inverter_device: stream_ultra` draws the box and shows its charge on it. The link to the house
+becomes bidirectional as soon as the output sensor is signed: negative means the mains is feeding
+the inverter, and the arrow turns round.
+
 ## Features
 
 - **The real chain, not a template**: solar strings → inverter → home on the top row, grid charge →
@@ -117,12 +133,38 @@ home_consumers:
 rated_power: 800
 ```
 
+For a STREAM chain, with the panels on the STREAM and a second station AC-coupled to it:
+
+```yaml
+type: custom:ecoflow-powerstream-flow-card
+inverter_device: stream_ultra
+solar_entity: sensor.stream_ultra_power_pv_sum
+inverter_entity: sensor.stream_ultra_power_ac
+inverter_soc_entity: sensor.stream_ultra_power_battery_soc
+inverter_battery_power_entity: sensor.stream_ultra_power_battery
+inverter_energy_entity: sensor.stream_ultra_stored_energy
+battery_power_entity: sensor.powerstream_battery_input_watts
+soc_entity: sensor.delta_pro_battery_level
+grid_entity: sensor.delta_pro_ac_in_power
+show_strings: false
+rated_power: 800
+```
+
+
 | Option | Default | Description |
 |---|---|---|
 | `solar_entity` | auto | Total solar power into the inverter's MPPT |
 | `solar_1_entity` / `solar_2_entity` | auto | Per-string power, shown under the solar node |
 | `inverter_entity` | auto | Inverter output injected into the home |
 | `rated_power` | `800` | Inverter ceiling in W — scales the animation and the headroom figure |
+| `inverter_device` | `powerstream` | Drawing for the inverter node: `powerstream`, `stream_ultra` or `icon` |
+| `inverter_invert` | `false` | Reverse the sign of `inverter_entity` |
+| `inverter_soc_entity` | auto | Charge of the battery built into the inverter: a STREAM has one, a PowerStream does not |
+| `inverter_battery_power_entity` | auto | **Signed** power of that built-in battery: positive = charging |
+| `inverter_battery_invert` | `false` | Reverse that sign convention |
+| `inverter_energy_entity` | auto | Energy stored in the built-in battery, appended to the inverter subtitle |
+| `house_grid_entity` | — | Whole-house meter, **signed**: positive = imported, negative = exported |
+| `house_grid_invert` | `false` | Reverse that sign convention |
 | `battery_power_entity` | auto | **Signed** battery power: negative = charging, positive = discharging |
 | `battery_invert` | `false` | Reverse that sign convention |
 | `soc_entity` | auto | Battery state of charge (%) |
@@ -170,6 +212,18 @@ inverter's point of view:
 - **positive** — the battery is feeding the inverter (up to `+200 W` on a 200 W supply setpoint)
 
 If your sensor reads the other way, set `battery_invert: true` rather than building a template.
+
+A STREAM adds two more signed sensors, and they do not follow the same convention:
+
+- `inverter_battery_power_entity`: **positive** = the built-in battery is charging, the opposite of
+  the PowerStream's DC input. Set `inverter_battery_invert: true` if your model does it the other way.
+- `inverter_entity`: **negative** = the mains is feeding the inverter, for instance while it
+  recharges its battery from the socket. The arrow turns round and takes the grid colour.
+
+⚠️ On a STREAM read through `tolwi/hassio-ecoflow-cloud`, the sensors do not share one refresh rate:
+`power_pv_sum`, `power_battery` and `power_battery_soc` land every 5 seconds, while `power_ac`,
+`in_power` and `out_power` only move once a minute. Flows fed from the two families therefore
+disagree for up to a minute: that is the source, not the card.
 
 ## Licence
 
