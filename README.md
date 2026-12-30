@@ -147,6 +147,8 @@ inverter_battery_power_entity: sensor.stream_ultra_power_battery
 inverter_energy_entity: sensor.stream_ultra_stored_energy
 solar_1_entity: sensor.stream_ultra_power_pv_1
 solar_2_entity: sensor.stream_ultra_power_pv_2
+solar_3_entity: sensor.stream_ultra_power_pv_3
+solar_4_entity: sensor.stream_ultra_power_pv_4
 battery_power_entity: sensor.powerstream_battery_input_watts
 battery_through_entity: sensor.powerstream_inverter_output_watts
 soc_entity: sensor.delta_pro_battery_level
@@ -159,6 +161,7 @@ rated_power: 800
 |---|---|---|
 | `solar_entity` | auto | Total solar power into the inverter's MPPT |
 | `solar_1_entity` / `solar_2_entity` | auto | Per-string power, shown under the solar node |
+| `solar_3_entity` / `solar_4_entity` | auto | The third and fourth MPPT of a STREAM Ultra. A string that reports nothing is left out instead of printing a dash, so all four can be declared before the panels are wired |
 | `inverter_entity` | auto | Inverter output injected into the home |
 | `rated_power` | `800` | Inverter ceiling in W — scales the animation and the headroom figure |
 | `inverter_device` | `powerstream` | Drawing for the inverter node: `powerstream`, `stream_ultra` or `icon` |
@@ -182,7 +185,7 @@ rated_power: 800
 | `flow_style` | `arrows` | `arrows` for travelling arrowheads, `dashes` for moving dashes |
 | `device_style` | `device` | `device` draws the units, `icon` uses plain icons |
 | `animate` | `true` | Animate the flows |
-| `show_strings` | `true` | Show both strings under the solar node |
+| `show_strings` | `true` | List each string under the solar node |
 | `dim_inactive` | `true` | Dim branches carrying no power |
 | `clickable` | `true` | Open more-info when a node is tapped |
 | `decimals` | `0` | Decimals on watt values |

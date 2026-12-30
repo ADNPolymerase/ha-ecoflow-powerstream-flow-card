@@ -1,4 +1,4 @@
-const CARD_VERSION = "0.4.0";
+const CARD_VERSION = "0.5.0";
 
 console.info(
   "%c ECOFLOW-POWERSTREAM-FLOW-CARD %c v" + CARD_VERSION + " ",
@@ -16,7 +16,7 @@ const EF_T = {
     title: "Title", language: "Language", auto: "Auto",
     secSolar: "Solar", secInverter: "Inverter", secBattery: "Battery", secGrid: "Grid",
     secOutputs: "Outputs", secAppearance: "Appearance",
-    solarEntity: "Total solar power", solar1Entity: "String 1 power", solar2Entity: "String 2 power",
+    solarEntity: "Total solar power", solar1Entity: "String 1 power", solar2Entity: "String 2 power", solar3Entity: "String 3 power", solar4Entity: "String 4 power",
     inverterEntity: "Inverter output to home", ratedPower: "Rated power (W)",
     batteryPowerEntity: "Battery power (signed)",
     batteryHint: "By default negative = charging, positive = discharging.",
@@ -40,7 +40,7 @@ const EF_T = {
     smartPlugEntity: "Smart Plug loads", ledHint: "Drives the status LED: green while injecting (breathing when power goes to Smart Plugs), purple while the station charges, white when idle.",
     flowStyle: "Flow style", styleArrows: "Arrowheads", styleDashes: "Dashes",
     deviceStyle: "Node style", styleDevice: "Drawn devices", styleIcon: "Icons",
-    animate: "Animate the flows", showStrings: "Show both strings separately",
+    animate: "Animate the flows", showStrings: "Show each string separately",
     dimInactive: "Dim inactive branches", decimals: "Decimals",
     clickable: "Open more-info when tapped",
     addEntity: "Add a sensor", remove: "Remove", none: "None",
@@ -55,7 +55,7 @@ const EF_T = {
     title: "Titre", language: "Langue", auto: "Auto",
     secSolar: "Solaire", secInverter: "Onduleur", secBattery: "Batterie", secGrid: "Réseau",
     secOutputs: "Sorties", secAppearance: "Apparence",
-    solarEntity: "Puissance solaire totale", solar1Entity: "Puissance string 1", solar2Entity: "Puissance string 2",
+    solarEntity: "Puissance solaire totale", solar1Entity: "Puissance string 1", solar2Entity: "Puissance string 2", solar3Entity: "Puissance string 3", solar4Entity: "Puissance string 4",
     inverterEntity: "Injection de l'onduleur vers la maison", ratedPower: "Puissance nominale (W)",
     batteryPowerEntity: "Puissance batterie (signée)",
     batteryHint: "Par défaut négatif = charge, positif = décharge.",
@@ -79,7 +79,7 @@ const EF_T = {
     smartPlugEntity: "Charges des Smart Plug", ledHint: "Pilote la LED d'état : verte pendant l'injection (respiration si le courant part vers des Smart Plug), violette pendant la charge de la centrale, blanche au repos.",
     flowStyle: "Style des flux", styleArrows: "Pointes de flèche", styleDashes: "Tirets",
     deviceStyle: "Style des nœuds", styleDevice: "Appareils dessinés", styleIcon: "Icônes",
-    animate: "Animer les flux", showStrings: "Afficher les deux strings séparément",
+    animate: "Animer les flux", showStrings: "Détailler chaque string",
     dimInactive: "Estomper les branches inactives", decimals: "Décimales",
     clickable: "Ouvrir more-info au clic",
     addEntity: "Ajouter un capteur", remove: "Retirer", none: "Aucun",
@@ -94,7 +94,7 @@ const EF_T = {
     title: "Titel", language: "Sprache", auto: "Auto",
     secSolar: "Solar", secInverter: "Wechselrichter", secBattery: "Batterie", secGrid: "Netz",
     secOutputs: "Ausgänge", secAppearance: "Darstellung",
-    solarEntity: "Gesamte Solarleistung", solar1Entity: "Leistung String 1", solar2Entity: "Leistung String 2",
+    solarEntity: "Gesamte Solarleistung", solar1Entity: "Leistung String 1", solar2Entity: "Leistung String 2", solar3Entity: "Leistung String 3", solar4Entity: "Leistung String 4",
     inverterEntity: "Einspeisung ins Haus", ratedPower: "Nennleistung (W)",
     batteryPowerEntity: "Batterieleistung (vorzeichenbehaftet)",
     batteryHint: "Standard: negativ = laden, positiv = entladen.",
@@ -118,7 +118,7 @@ const EF_T = {
     smartPlugEntity: "Smart-Plug-Lasten", ledHint: "Steuert die Status-LED: grün bei Einspeisung (atmend, wenn Strom an Smart Plugs geht), violett beim Laden der Station, weiß im Ruhezustand.",
     flowStyle: "Flussstil", styleArrows: "Pfeilspitzen", styleDashes: "Striche",
     deviceStyle: "Knotenstil", styleDevice: "Gezeichnete Geräte", styleIcon: "Symbole",
-    animate: "Flüsse animieren", showStrings: "Beide Strings einzeln anzeigen",
+    animate: "Flüsse animieren", showStrings: "Jeden String einzeln anzeigen",
     dimInactive: "Inaktive Zweige abschwächen", decimals: "Nachkommastellen",
     clickable: "Bei Klick more-info öffnen",
     addEntity: "Sensor hinzufügen", remove: "Entfernen", none: "Keiner",
@@ -133,7 +133,7 @@ const EF_T = {
     title: "Título", language: "Idioma", auto: "Auto",
     secSolar: "Solar", secInverter: "Inversor", secBattery: "Batería", secGrid: "Red",
     secOutputs: "Salidas", secAppearance: "Apariencia",
-    solarEntity: "Potencia solar total", solar1Entity: "Potencia string 1", solar2Entity: "Potencia string 2",
+    solarEntity: "Potencia solar total", solar1Entity: "Potencia string 1", solar2Entity: "Potencia string 2", solar3Entity: "Potencia string 3", solar4Entity: "Potencia string 4",
     inverterEntity: "Inyección del inversor a la casa", ratedPower: "Potencia nominal (W)",
     batteryPowerEntity: "Potencia de batería (con signo)",
     batteryHint: "Por defecto negativo = carga, positivo = descarga.",
@@ -157,7 +157,7 @@ const EF_T = {
     smartPlugEntity: "Cargas de los Smart Plug", ledHint: "Controla el LED de estado: verde durante la inyección (respiración si la corriente va a Smart Plugs), morado mientras la estación carga, blanco en reposo.",
     flowStyle: "Estilo de los flujos", styleArrows: "Puntas de flecha", styleDashes: "Guiones",
     deviceStyle: "Estilo de los nodos", styleDevice: "Aparatos dibujados", styleIcon: "Iconos",
-    animate: "Animar los flujos", showStrings: "Mostrar los dos strings por separado",
+    animate: "Animar los flujos", showStrings: "Mostrar cada string por separado",
     dimInactive: "Atenuar las ramas inactivas", decimals: "Decimales",
     clickable: "Abrir more-info al pulsar",
     addEntity: "Añadir un sensor", remove: "Quitar", none: "Ninguno",
@@ -172,7 +172,7 @@ const EF_T = {
     title: "Titolo", language: "Lingua", auto: "Auto",
     secSolar: "Solare", secInverter: "Inverter", secBattery: "Batteria", secGrid: "Rete",
     secOutputs: "Uscite", secAppearance: "Aspetto",
-    solarEntity: "Potenza solare totale", solar1Entity: "Potenza string 1", solar2Entity: "Potenza string 2",
+    solarEntity: "Potenza solare totale", solar1Entity: "Potenza string 1", solar2Entity: "Potenza string 2", solar3Entity: "Potenza string 3", solar4Entity: "Potenza string 4",
     inverterEntity: "Immissione dell'inverter in casa", ratedPower: "Potenza nominale (W)",
     batteryPowerEntity: "Potenza batteria (con segno)",
     batteryHint: "Per impostazione predefinita negativo = carica, positivo = scarica.",
@@ -196,7 +196,7 @@ const EF_T = {
     smartPlugEntity: "Carichi degli Smart Plug", ledHint: "Pilota il LED di stato: verde durante l'immissione (respiro se la corrente va agli Smart Plug), viola durante la carica della stazione, bianco a riposo.",
     flowStyle: "Stile dei flussi", styleArrows: "Punte di freccia", styleDashes: "Trattini",
     deviceStyle: "Stile dei nodi", styleDevice: "Apparecchi disegnati", styleIcon: "Icone",
-    animate: "Animare i flussi", showStrings: "Mostrare le due string separatamente",
+    animate: "Animare i flussi", showStrings: "Mostrare ogni string separatamente",
     dimInactive: "Attenuare i rami inattivi", decimals: "Decimali",
     clickable: "Aprire more-info al tocco",
     addEntity: "Aggiungere un sensore", remove: "Rimuovere", none: "Nessuno",
@@ -211,7 +211,7 @@ const EF_T = {
     title: "Titel", language: "Taal", auto: "Auto",
     secSolar: "Zon", secInverter: "Omvormer", secBattery: "Accu", secGrid: "Net",
     secOutputs: "Uitgangen", secAppearance: "Weergave",
-    solarEntity: "Totaal zonvermogen", solar1Entity: "Vermogen string 1", solar2Entity: "Vermogen string 2",
+    solarEntity: "Totaal zonvermogen", solar1Entity: "Vermogen string 1", solar2Entity: "Vermogen string 2", solar3Entity: "Vermogen string 3", solar4Entity: "Vermogen string 4",
     inverterEntity: "Invoeding van de omvormer naar het huis", ratedPower: "Nominaal vermogen (W)",
     batteryPowerEntity: "Accuvermogen (met teken)",
     batteryHint: "Standaard negatief = laden, positief = ontladen.",
@@ -235,7 +235,7 @@ const EF_T = {
     smartPlugEntity: "Smart Plug-belasting", ledHint: "Stuurt de status-LED: groen tijdens invoeding (ademend als stroom naar Smart Plugs gaat), paars terwijl het station laadt, wit in rust.",
     flowStyle: "Stroomstijl", styleArrows: "Pijlpunten", styleDashes: "Streepjes",
     deviceStyle: "Knoopstijl", styleDevice: "Getekende apparaten", styleIcon: "Pictogrammen",
-    animate: "Stromen animeren", showStrings: "Beide strings apart tonen",
+    animate: "Stromen animeren", showStrings: "Elke string apart tonen",
     dimInactive: "Inactieve takken dimmen", decimals: "Decimalen",
     clickable: "more-info openen bij tikken",
     addEntity: "Sensor toevoegen", remove: "Verwijderen", none: "Geen",
@@ -437,6 +437,9 @@ const EF_PATTERNS = {
   // suffix them when an earlier generation of the entity already held the name.
   solar_1_entity: [/^sensor\..*_solar_1_watts$/, /^sensor\..*_power_pv_1(_\d+)?$/],
   solar_2_entity: [/^sensor\..*_solar_2_watts$/, /^sensor\..*_power_pv_2(_\d+)?$/],
+  // A PowerStream has two strings, a STREAM Ultra four.
+  solar_3_entity: [/^sensor\..*_power_pv_3(_\d+)?$/],
+  solar_4_entity: [/^sensor\..*_power_pv_4(_\d+)?$/],
   inverter_entity: [/^sensor\..*_inverter_output_watts$/, /^sensor\..*stream.*_power_ac$/],
   // A STREAM carries its own battery, so it fills the inverter-side keys too.
   inverter_soc_entity: [/^sensor\..*stream.*_power_battery_soc$/, /^sensor\..*stream.*_battery_level$/],
@@ -740,6 +743,8 @@ class EcoflowFlowCard extends HTMLElement {
     const solar = efWatts(hass, c.solar_entity);
     const s1 = efWatts(hass, c.solar_1_entity);
     const s2 = efWatts(hass, c.solar_2_entity);
+    const s3 = efWatts(hass, c.solar_3_entity);
+    const s4 = efWatts(hass, c.solar_4_entity);
     let inv = efWatts(hass, c.inverter_entity);
     if (inv !== null && c.inverter_invert) inv = -inv;
     const grid = efWatts(hass, c.grid_entity);
@@ -893,10 +898,13 @@ class EcoflowFlowCard extends HTMLElement {
         inactive
       );
 
-    const strings =
-      c.show_strings && (s1 !== null || s2 !== null)
-        ? `${efFormat(s1, dec)} · ${efFormat(s2, dec)}`
-        : "";
+    // However many MPPTs are wired: a PowerStream has two, a STREAM Ultra four.
+    // An unconfigured or missing string is left out rather than printed as a
+    // dash, so the subtitle stays as short as the array actually is.
+    const sAll = [s1, s2, s3, s4].filter((v) => v !== null);
+    const strings = c.show_strings && sAll.length
+      ? sAll.map((v) => efFormat(v, dec)).join(" · ")
+      : "";
 
     parts.push(
       node(cx0, ry0, EF_ICONS.solar, EF_COLORS.solar, efFormat(solar, dec), t.solar, strings, c.solar_entity, solar !== null && Math.abs(solar) < 0.5)
@@ -1255,6 +1263,8 @@ class EcoflowFlowCardEditor extends HTMLElement {
     add(this._row(t.solarEntity, this._entityPicker("solar_entity", c.solar_entity)));
     add(this._row(t.solar1Entity, this._entityPicker("solar_1_entity", c.solar_1_entity)));
     add(this._row(t.solar2Entity, this._entityPicker("solar_2_entity", c.solar_2_entity)));
+    add(this._row(t.solar3Entity, this._entityPicker("solar_3_entity", c.solar_3_entity)));
+    add(this._row(t.solar4Entity, this._entityPicker("solar_4_entity", c.solar_4_entity)));
 
     sec(t.secInverter);
     add(this._row(t.inverterDevice,

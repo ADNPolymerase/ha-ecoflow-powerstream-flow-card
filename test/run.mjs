@@ -569,4 +569,48 @@ const viaNoSensor = render(ultraScene({ bat: 0, 'sensor.battery_in': W(217) }),
 contains('un boîtier nommé sans capteur coupe quand même la liaison', viaNoSensor, UP_DC);
 contains('et son segment alternatif reprend la puissance de la station', viaNoSensor, UP_AC);
 
+// --- 12. Quatre chaînes PV -------------------------------------------------
+// Un PowerStream en a deux, un STREAM Ultra quatre. Le sous-titre du nœud
+// solaire les liste, et seulement celles qui remontent vraiment une valeur.
+const strSub = cfg => subs(render(
+  scene({ solar: 138, s1: 52, s2: 52,
+          'sensor.solar_3': W(33), 'sensor.solar_4': W(1) }), cfg)
+)[0];
+
+check('deux chaînes → deux valeurs',
+  strSub({}), '52 W · 52 W');
+check('quatre chaînes → quatre valeurs',
+  strSub({ solar_3_entity: 'sensor.solar_3', solar_4_entity: 'sensor.solar_4' }),
+  '52 W · 52 W · 33 W · 1 W');
+check('trois chaînes → trois valeurs, pas de quatrième vide',
+  strSub({ solar_3_entity: 'sensor.solar_3' }), '52 W · 52 W · 33 W');
+
+// Le cas réel d'une entrée MPPT libre : Home Assistant la publie en `unknown`
+// tant que rien n'y est branché. Elle doit disparaître du sous-titre au lieu
+// d'y écrire un tiret, pour qu'on puisse déclarer les quatre dès maintenant.
+check('une entrée libre (unknown) est laissée de côté',
+  subs(render(
+    scene({ solar: 137, s1: 52, s2: 52,
+            'sensor.solar_3': W(33),
+            'sensor.solar_4': { state: 'unknown', attributes: {} } }),
+    { solar_3_entity: 'sensor.solar_3', solar_4_entity: 'sensor.solar_4' }
+  ))[0],
+  '52 W · 52 W · 33 W');
+
+// L'éditeur doit offrir une ligne pour chacune des quatre entrées, sinon elles
+// ne se règlent qu'en YAML. Repéré par la valeur portée, pas par un rang, pour
+// qu'une ligne ajoutée ailleurs ne déplace pas l'assertion.
+const ed4 = new Editor();
+ed4.setConfig({ ...BASE, solar_3_entity: 'sensor.solar_3', solar_4_entity: 'sensor.solar_4' });
+ed4.hass = { states: scene(), locale: { language: 'fr' } };
+const picked = pickers(walk(ed4)).map(n => n.value);
+check("l'éditeur offre une ligne pour la 3e entrée",
+  picked.includes('sensor.solar_3'), true);
+check("l'éditeur offre une ligne pour la 4e entrée",
+  picked.includes('sensor.solar_4'), true);
+
+check('show_strings: false → aucun détail de chaîne',
+  strSub({ solar_3_entity: 'sensor.solar_3', show_strings: false }) === '52 W · 52 W · 33 W',
+  false);
+
 report();

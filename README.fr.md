@@ -151,6 +151,8 @@ inverter_battery_power_entity: sensor.stream_ultra_power_battery
 inverter_energy_entity: sensor.stream_ultra_stored_energy
 solar_1_entity: sensor.stream_ultra_power_pv_1
 solar_2_entity: sensor.stream_ultra_power_pv_2
+solar_3_entity: sensor.stream_ultra_power_pv_3
+solar_4_entity: sensor.stream_ultra_power_pv_4
 battery_power_entity: sensor.powerstream_battery_input_watts
 battery_through_entity: sensor.powerstream_inverter_output_watts
 soc_entity: sensor.delta_pro_battery_level
@@ -163,6 +165,7 @@ rated_power: 800
 |---|---|---|
 | `solar_entity` | auto | Puissance solaire totale entrant dans le MPPT de l'onduleur |
 | `solar_1_entity` / `solar_2_entity` | auto | Puissance par string, affichée sous le nœud solaire |
+| `solar_3_entity` / `solar_4_entity` | auto | Les 3e et 4e entrées MPPT d'un STREAM Ultra. Une string qui ne remonte rien est laissée de côté au lieu d'afficher un tiret, donc les quatre peuvent être déclarées avant d'être câblées |
 | `inverter_entity` | auto | Sortie de l'onduleur injectée dans la maison |
 | `rated_power` | `800` | Plafond de l'onduleur en W — cadre l'animation et le calcul de marge |
 | `inverter_device` | `powerstream` | Dessin du nœud onduleur : `powerstream`, `stream_ultra` ou `icon` |
@@ -186,7 +189,7 @@ rated_power: 800
 | `flow_style` | `arrows` | `arrows` pour des pointes de flèche qui défilent, `dashes` pour des tirets |
 | `device_style` | `device` | `device` dessine les appareils, `icon` met des icônes |
 | `animate` | `true` | Animer les flux |
-| `show_strings` | `true` | Afficher les deux strings sous le nœud solaire |
+| `show_strings` | `true` | Détailler chaque string sous le nœud solaire |
 | `dim_inactive` | `true` | Estomper les branches sans puissance |
 | `clickable` | `true` | Ouvrir more-info au clic sur un nœud |
 | `decimals` | `0` | Décimales sur les valeurs en watts |
